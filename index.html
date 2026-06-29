@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MonPronote Ultimate</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script>
+        const supabaseUrl = "https://btfhdqqxcmemjoyhligq.supabase.co";
+        const supabaseKey = "sb_publishable_w8YtBVSb1mIOso2opkfvPw_vOcWxkTs";
+
+        window.db = supabase.createClient(supabaseUrl, supabaseKey);
+    </script>
+</head>
+<body>
+
+    <!-- CONNEXION -->
+    <div id="login">
+        <h1>🔐 Connexion MonPronote Ultimate</h1>
+
+        <input id="username" placeholder="Nom d'utilisateur">
+        <input id="password" type="password" placeholder="Mot de passe">
+
+        <button onclick="connexion()">Se connecter</button>
+    </div>
+
+    <!-- APPLICATION -->
+    <div id="app" style="display:none;">
+
+        <!-- BARRE ONGLETS -->
+        <nav>
+            <button onclick="showPage('accueil')">🏠 Accueil</button>
+            <button onclick="showPage('eleves')">👨‍🎓 Élèves</button>
+            <button onclick="showPage('notes')">📝 Notes</button>
+            <button onclick="showPage('moyennes')">📊 Moyennes</button>
+            <button onclick="showPage('competences')">🎯 Compétences</button>
+            <button onclick="showPage('cahier')">📚 Cahier</button>
+            <button onclick="showPage('communication')">💬 Communication</button>
+            <button onclick="showPage('vieScolaire')">⚠️ Vie scolaire</button>
+            <button onclick="showPage('recompenses')">🏆 Récompenses</button>
+            <button onclick="showPage('emploi')">📅 Emploi</button>
+            <button onclick="toggleDarkMode()">🌙 Mode sombre</button>
+        </nav>
+
+        <!-- ACCUEIL -->
+        <section id="accueil" class="page"></section>
+
+        <!-- ELEVES -->
+        <section id="eleves" class="page" style="display:none;">
+            <h2>👨‍🎓 Élèves</h2>
+
+            <input id="studentName" placeholder="Nom élève">
+            <input id="studentPass" placeholder="Mot de passe">
+
+            <button onclick="addStudent()">Ajouter</button>
+        </section>
+
+        <!-- NOTES -->
+        <section id="notes" class="page" style="display:none;">
+            <h2>📝 Notes</h2>
+
+            <input id="noteStudent" placeholder="Élève">
+            <input id="noteTitle" placeholder="Titre">
+            <input id="noteValue" type="number" placeholder="Note">
+            <input id="noteScale" placeholder="Barème">
+            <input id="noteCoef" type="number" placeholder="Coefficient">
+
+            <button onclick="addNote()">Ajouter la note</button>
+
+            <div id="notesList"></div>
+        </section>
+
+        <!-- MOYENNES -->
+        <section id="moyennes" class="page" style="display:none;">
+            <h2>📊 Moyennes</h2>
+            <div id="averageList"></div>
+        </section>
+
+        <!-- COMPETENCES -->
+        <section id="competences" class="page" style="display:none;">
+            <h2>🎯 Compétences</h2>
+
+            <input id="competenceStudent" placeholder="Élève">
+            <input id="competenceName" placeholder="Compétence">
+
+            <select id="competenceLevel">
+                <option value="insuffisant">🔴 Insuffisant</option>
+                <option value="fragile">🟠 Fragile</option>
+                <option value="satisfaisant">🟢 Satisfaisant</option>
+                <option value="tres-satisfaisant">🟢➕ Très satisfaisant</option>
+            </select>
+
+            <button onclick="addCompetence()">Ajouter</button>
+
+            <div id="competencesList"></div>
+        </section>
+
+        <!-- CAHIER -->
+        <section id="cahier" class="page" style="display:none;">
+            <h2>📚 Cahier de texte</h2>
+
+            <input id="homeworkText" placeholder="Devoir">
+            <input id="homeworkDate" type="date">
+
+            <button onclick="addHomework()">Ajouter</button>
+
+            <div id="homeworkList"></div>
+        </section>
+
+        <!-- COMMUNICATION -->
+        <section id="communication" class="page" style="display:none;">
+            <h2>💬 Communication</h2>
+
+            <textarea id="messageText" placeholder="Message..."></textarea>
+
+            <button onclick="sendMessage()">Envoyer</button>
+
+            <div id="messagesList"></div>
+        </section>
+
+        <!-- VIE SCOLAIRE -->
+        <section id="vieScolaire" class="page" style="display:none;">
+            <h2>⚠️ Vie scolaire</h2>
+
+            <input id="schoolStudent" placeholder="Élève">
+
+            <select id="schoolType">
+                <option>Retard</option>
+                <option>Absence</option>
+                <option>Observation</option>
+                <option>Sanction</option>
+            </select>
+
+            <button onclick="addSchoolEvent()">Ajouter</button>
+
+            <div id="schoolList"></div>
+        </section>
+
+        <!-- RECOMPENSES -->
+        <section id="recompenses" class="page" style="display:none;">
+            <h2>🏆 Récompenses</h2>
+
+            <input id="rewardStudent" placeholder="Élève">
+            <input id="rewardText" placeholder="Récompense">
+
+            <button onclick="addReward()">Ajouter</button>
+
+            <div id="rewardsList"></div>
+        </section>
+
+        <!-- EMPLOI -->
+        <section id="emploi" class="page" style="display:none;">
+            <h2>📅 Emploi du temps</h2>
+
+            <input id="courseMonth" placeholder="Mois">
+            <input id="courseDay" placeholder="Jour">
+            <input id="courseStart" placeholder="Début">
+            <input id="courseEnd" placeholder="Fin">
+            <input id="courseSubject" placeholder="Matière">
+            <input id="courseTeacher" placeholder="Professeur">
+            <input id="courseRoom" placeholder="Salle">
+
+            <select id="courseStatus">
+                <option value="normal">Normal</option>
+                <option value="annulé">Annulé</option>
+                <option value="remplacé">Remplacé</option>
+                <option value="déplacé">Déplacé</option>
+            </select>
+
+            <button onclick="addCourse()">Ajouter le cours</button>
+
+            <div id="scheduleList"></div>
+        </section>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
